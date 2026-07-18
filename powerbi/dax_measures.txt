@@ -1,0 +1,17 @@
+DAX formule:
+
+Table name: 'student_finance v_student_monthly_finance'
+Total Income = SUM('student_finance v_student_monthly_finance' [income])
+Total Savings = SUM('student_finance v_student_monthly_finance'[savings]) 
+Total Expense = SUM('student_finance v_student_monthly_finance' [total_expense])
+Savings Rate % = DIVIDE([Total Savings], [Total Income])
+
+ON campus job slicer:
+
+OnCampus Job = 
+IF (
+    'student_finance v_student_monthly_finance'[has_oncampus_job] = TRUE(),
+    "Yes",
+    "No"
+)
+
